@@ -10,7 +10,7 @@ RUN ./prepdata.py
 RUN yarn install
 RUN yarn build
 
-FROM nginx:stable@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9
+FROM nginx:stable@sha256:088bc2f2861b61e57216d337d36b6efc308f17946fb3fcbe547e0e809e562e03
 
 # k3s pod network: Traefik's pod IP changes on every restart, so trust the whole range
 RUN cat >/etc/nginx/conf.d/real-ip.conf <<'EOF'
