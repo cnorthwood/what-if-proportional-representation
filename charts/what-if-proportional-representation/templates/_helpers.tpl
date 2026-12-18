@@ -36,6 +36,7 @@ Common labels
 {{- define "what-if-proportional-representation.labels" -}}
 helm.sh/chart: {{ include "what-if-proportional-representation.chart" . }}
 {{ include "what-if-proportional-representation.selectorLabels" . }}
+{{ include "what-if-proportional-representation.partOfLabel" . }}
 {{- if .Chart.AppVersion }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 {{- end }}
@@ -48,4 +49,16 @@ Selector labels
 {{- define "what-if-proportional-representation.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "what-if-proportional-representation.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
+{{- end }}
+
+{{/*
+The app this belongs to, for coven's alerts (see docs/deploying-apps.md in omelette-gay/coven). Not a selector label, as
+a Deployment's selector can't change
+*/}}
+{{- define "what-if-proportional-representation.partOf" -}}
+what-if-proportional-representation
+{{- end }}
+
+{{- define "what-if-proportional-representation.partOfLabel" -}}
+app.kubernetes.io/part-of: {{ include "what-if-proportional-representation.partOf" . }}
 {{- end }}

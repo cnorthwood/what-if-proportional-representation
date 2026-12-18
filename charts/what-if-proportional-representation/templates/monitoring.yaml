@@ -15,4 +15,6 @@ spec:
     staticConfig:
       static:
         - "https://{{ .Values.ingress.hostname }}/whatifelection/"
+      labels:
+        part_of: {{ include "what-if-proportional-representation.partOf" . }}
 {{- end }}
