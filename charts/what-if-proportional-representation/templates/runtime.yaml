@@ -13,6 +13,7 @@ spec:
     metadata:
       labels:
         {{- include "what-if-proportional-representation.selectorLabels" . | nindent 8 }}
+        {{- include "what-if-proportional-representation.partOfLabel" . | nindent 8 }}
       annotations:
         {{- with .Values.podAnnotations }}
         {{- toYaml . | nindent 8 }}
